@@ -1,0 +1,30 @@
+name: CS2 Update Monitor
+
+on:
+  schedule:
+    # This cron syntax tells GitHub to run the workflow every 30 minutes
+    # It runs on the minute 0 and 30 of every hour.
+    - cron: '*/15 * * * *'
+  # This allows you to manually trigger the workflow from the Actions tab for testing.
+  workflow_dispatch:
+
+jobs:
+  check-for-updates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install required packages
+        run: pip install requests
+
+      - name: Run the CS2 update script
+        env:
+          # This is where the secret you created is passed into the script as an environment variable.
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python cs2_updater.py
