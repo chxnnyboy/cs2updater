@@ -4,7 +4,7 @@ on:
   schedule:
     # This cron syntax tells GitHub to run the workflow every 30 minutes
     # It runs on the minute 0 and 30 of every hour.
-    - cron: '*/15 * * * *'
+    - cron: '*/30 * * * *'
   # This allows you to manually trigger the workflow from the Actions tab for testing.
   workflow_dispatch:
 
