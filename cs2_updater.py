@@ -3,8 +3,12 @@ import time
 import os
 from datetime import datetime
 
-# !!! IMPORTANT: REPLACE THIS WITH YOUR WEBHOOK URL !!!
-DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1484578143216865393/1h5Vu703HWxrTmNgGThM9VuhzbTd9o2URwKfpCs8WokU5ycs-x1O6DGb8xkMgPOSTnnz"
+# Get the webhook URL from the environment variable we set in the workflow
+DISCORD_WEBHOOK_URL = os.environ.get("https://discord.com/api/webhooks/1484578143216865393/1h5Vu703HWxrTmNgGThM9VuhzbTd9o2URwKfpCs8WokU5ycs-x1O6DGb8xkMgPOSTnnz")
+
+if not DISCORD_WEBHOOK_URL:
+    print("Error: DISCORD_WEBHOOK_URL environment variable not set.")
+    exit(1)
 
 # The website or RSS feed you want to check
 # For example, we'll check a gaming news site's RSS feed.
